@@ -80,21 +80,23 @@ startBtn.addEventListener('click', () => {
 
     setTimeout(() => {
         seqCont.setAttribute("hidden", true)
-    }, 10000)
+    }, 8000)
     
 })
 
 document.addEventListener('keydown', (e) => {
     count++
     if (count > levelSeq) return
-    if (count === levelSeq) {
-        checkSequence(userSequence)
-        return
-    }
+    
     const input = UserInputToEmoji(e.key)
     userSequence.push(e.key)
     console.log(userSequence)
     displayUserInput(input)
+
+    if (count === levelSeq) {
+        checkSequence(userSequence)
+        return
+    }
 
 })
 
